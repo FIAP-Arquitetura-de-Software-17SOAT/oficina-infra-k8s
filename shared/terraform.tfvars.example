@@ -1,0 +1,31 @@
+# Copie para terraform.tfvars (gitignored) e ajuste. Os valores abaixo sao
+# os padroes; remova as linhas que nao quiser alterar.
+
+aws_region         = "us-east-2"
+availability_zones = ["us-east-2a", "us-east-2b"]
+
+kubernetes_version           = "1.37"
+endpoint_public_access_cidrs = ["0.0.0.0/0"]
+
+# Quem precisa de kubectl (usuarios ou roles IAM). Quem aplica ja e admin, mas
+# liste aqui TAMBEM quem aplica pelo computador: o mesmo valor deve estar na
+# variavel CLUSTER_ADMIN_PRINCIPAL_ARNS do GitHub (lista JSON), senao cada
+# apply (local ou do CI) troca as access entries do outro.
+cluster_admin_principal_arns = [
+  # "arn:aws:iam::<ACCOUNT_ID>:user/<voce>",
+]
+
+# Grupo IAM cujos membros viram admins. Vazio desativa (padrao).
+cluster_admin_group_name = ""
+
+node_instance_types = ["t3.small"]
+node_min_size       = 2
+node_desired_size   = 2
+node_max_size       = 2
+
+# Se a conta ja tiver o OIDC provider do GitHub (so existe um por conta).
+create_github_oidc_provider = true
+
+# Roles de CI por repositorio: ver variables.tf (ci_repositories). Para
+# preencher o immutable_prefix de um repositorio novo:
+#   gh api repos/<owner>/<repo>/actions/oidc/customization/sub
