@@ -1,0 +1,4 @@
+# Copie para backend.hcl (gitignored). O bucket e criado por bootstrap/:
+#   terraform -chdir=bootstrap output -raw backend_config > shared/backend.hcl
+bucket = "oficina-fiap-tfstate-<ACCOUNT_ID>"
+region = "us-east-2"
